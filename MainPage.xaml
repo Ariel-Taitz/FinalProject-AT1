@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SignInWorkout.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:SignInWorkout.ViewModels">
+
+    <ContentPage.BindingContext>
+        <vm:MainPageViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+        <!--  Username + Gear Icon Row  -->
+        <HorizontalStackLayout HorizontalOptions="Start" Spacing="10">
+            <Label
+                FontSize="18"
+                Text="{Binding WelcomeText}"
+                VerticalOptions="Center" />
+            <Button
+                BackgroundColor="#6C3CE0"
+                Command="{Binding GoToAccountCommand}"
+                CornerRadius="20"
+                FontFamily="MaterialIcons"
+                FontSize="18"
+                HeightRequest="36"
+                Text="&#xe927;"
+                TextColor="White"
+                WidthRequest="36" />
+        </HorizontalStackLayout>
+
+        <!--  Subtitle  -->
+        <Label
+            FontSize="16"
+            Text="Welcome to Banknotopia!"
+            TextColor="Gray" />
+    </VerticalStackLayout>
+</ContentPage>

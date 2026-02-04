@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SignInWorkout.Views.SignInPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:SignInWorkout.ViewModels"
+    Title="SignInPagexaml"
+    x:DataType="views:SignInViewModel"
+    FlowDirection="LeftToRight"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="LightCyan" />
+            <GradientStop Offset="0.5" Color="#3a7bd5" />
+            <GradientStop Offset="1.0" Color="Purple" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="25"
+        VerticalOptions="Center">
+
+        <!--  כותרת  -->
+        <Label
+            FontAttributes="Bold"
+            FontSize="25"
+            Text="כניסה"
+            TextColor="Snow"
+            VerticalOptions="Center" />
+
+        <Border
+            Padding="10"
+            Stroke="#ccc"
+            StrokeShape="RoundRectangle 8"
+            StrokeThickness="1">
+            <Entry
+                FontSize="18"
+                Keyboard="Email"
+                Placeholder="Email"
+                ReturnType="Go"
+                Text="{Binding UserName}"
+                TextColor="Wheat" />
+        </Border>
+
+        <Border
+            Stroke="#ccc"
+            StrokeShape="RoundRectangle 8"
+            StrokeThickness="1">
+            <Grid
+                Padding="10"
+                ColumnDefinitions="*,Auto"
+                VerticalOptions="Center">
+                <Entry
+                    BackgroundColor="Transparent"
+                    FontSize="18"
+                    IsPassword="{Binding EntryAsPassword}"
+                    Placeholder="סיסמה"
+                    Text="{Binding UserPassword}"
+                    TextColor="Wheat"
+                    VerticalOptions="Center" />
+                <Button
+                    Margin="5,0,0,0"
+                    Padding="0"
+                    BackgroundColor="Transparent"
+                    Command="{Binding ShowPasswordCommand}"
+                    FontFamily="MaterialIcons"
+                    FontSize="24"
+                    HorizontalOptions="End"
+                    Text="{Binding PassIcon}"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <!--  כפתור כניסה  -->
+        <Button
+            Command="{Binding SignInCommand}"
+            CornerRadius="8"
+            FontSize="18"
+            HeightRequest="50"
+            IsEnabled="{Binding IsSignInButtonEnabled}"
+            Text="התחבר"
+            TextColor="White" />
+        <VerticalStackLayout
+            HorizontalOptions="Center"
+            Spacing="10"
+            VerticalOptions="Center">
+
+            <Label
+                FontSize="30"
+                HorizontalTextAlignment="Center"
+                Text="Don't have an account?"
+                TextColor="Wheat" />
+
+            <Button
+                BackgroundColor="Transparent"
+                Command="{Binding NavigateToSignUpCommand}"
+                FontAttributes="Bold"
+                FontSize="20"
+                HorizontalOptions="Center"
+                Text="SignUp"
+                TextColor="Magenta" />
+        </VerticalStackLayout>
+
+        <!--  שגיאה  -->
+        <Label
+            FontSize="14"
+            HorizontalTextAlignment="Center"
+            IsVisible="{Binding SignInMessageVisible}"
+            Text="{Binding LoginMessage}"
+            TextColor="Red" />
+
+
+        <!--  Don't have an account  -->
+        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+            <Label
+                Margin="14,0,0,0"
+                FontSize="16"
+                Text="Don't have an account?"
+                TextColor="White"
+                VerticalTextAlignment="Center" />
+            <Button
+                BackgroundColor="Transparent"
+                Command="{Binding NavigateToSignUpCommand}"
+                FontSize="16"
+                Text="SignUp"
+                TextColor="Aquamarine" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+
+</ContentPage>
